@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pop Art Portfolio</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffea00; /* pop-art yellow */
+        }
+
+        header {
+            background: #ff0066; /* bright pink */
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 40px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .piece {
+            background: white;
+            border: 6px solid black;
+            box-shadow: 10px 10px 0px black;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .piece:hover {
+            transform: scale(1.05);
+        }
+
+        .piece img {
+            width: 100%;
+            display: block;
+        }
+
+        .caption {
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            background: #00ccff; /* bright blue */
+            border-top: 4px solid black;
+        }
+
+        /* LIGHTBOX STYLE */
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 8px solid white;
+            box-shadow: 0 0 20px black;
+        }
+
+        #lightbox:active {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>ONLINE IDENTITY ISNT YOU, LOVE YOURSELF. </header>
+
+<div class="gallery">
+    <div class="piece" onclick="openLightbox('images/man1.jpg')">
+        <img src="images/man 1.jpg" alt="Man 1">
+        <div class="caption">ME AT HOME</div>
+    </div>
+
+    <div class="piece" onclick="openLightbox('images/man2.jpg')">
+        <img src="images/man 2.png" alt="Man 2">
+        <div class="caption">ME ONLINE</div>
+    </div>
+
+    <div class="piece" onclick="openLightbox('images/man3.jpg')">
+        <img src="images/man 3.png" alt="Man 3">
+        <div class="caption">WILL I EVER FEEL LIKE HER?</div>
+    </div>
+
+    <div class="piece" onclick="openLightbox('images/man4.jpg')">
+        <img src="images/man 5.png" alt="Man 4">
+	<div class="caption">ONLINE IDENTITY CAN FEEL POWERFUL, BUT IT CAN ALSO BLUR THE LINE BETWEEN WHO YOU REALLY ARE AND WHO YOU THINK YOU NEED TO BE. IT’S EASY TO COMPARE YOURSELF TO FILTERED FACES, PERFECT BODIES, AND CAREFULLY CRAFTED PERSONAS, BUT NONE OF THAT CHANGES YOUR REAL WORTH. YOUR VALUE ISN’T DEFINED BY LIKES, FOLLOWERS, OR HOW YOU APPEAR ON A SCREEN — IT COMES FROM THE PERSON YOU ARE OFFLINE, IN YOUR REAL LIFE. LOVING YOURSELF MEANS ACCEPTING YOUR FLAWS, YOUR STRENGTHS, AND EVERYTHING IN BETWEEN, AND REMEMBERING THAT YOU DON’T NEED TO BE A DIGITAL VERSION OF PERFECTION TO DESERVE CONFIDENCE, RESPECT, AND HAPPINESS.</div>
+    </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+    <img> id="lightbox-img" src="">
+</div>
+
+<script>
+    function openLightbox(imageSrc) {
+        document.getElementById("lightbox-img").src = imageSrc;
+        document.getElementById("lightbox").style.display = "flex";
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+    }
+</script> THIS ISNT MUCH OF A WEBSITE BUT I DREW THESE ARTWORKS USING PROCREATE TO INTERPERET THE FEELING OF YOU VS YOUR ONLINE IDENTITY. YOU ARE ENOUGH!
+
+</body>  
+</html>
